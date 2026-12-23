@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>SuperGPT AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">S</div>
+        <span>SuperGPT</span>
+        <button id="closeSidebar" class="mobile-close">×</button>
+      </div>
+
+      <button class="new-chat" id="newChat">＋ New chat</button>
+
+      <div class="sidebar-section">YOUR CHATS</div>
+      <div id="chatList" class="chat-list"></div>
+
+      <div class="sidebar-bottom">
+        <button id="settingsBtn">⚙ Settings</button>
+        <div class="profile">
+          <div class="avatar">S</div>
+          <div>
+            <strong>Guest User</strong>
+            <small>Free workspace</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div class="top-title">SuperGPT <span>AI</span></div>
+        <button id="newChatTop">＋</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo">S</div>
+          <h1>How can I help you today?</h1>
+          <p>Your AI workspace. Ask anything, create anything.</p>
+
+          <div class="suggestions">
+            <button data-prompt="Explain artificial intelligence simply.">✦ Learn something</button>
+            <button data-prompt="Help me write a professional email.">✎ Write something</button>
+            <button data-prompt="Help me create an Android application.">⌘ Build an app</button>
+            <button data-prompt="Give me creative ideas for a project.">◇ Get ideas</button>
+          </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="1"
+            placeholder="Message SuperGPT..."
+            aria-label="Message SuperGPT"></textarea>
+
+          <div class="composer-tools">
+            <div class="tools-left">
+              <label class="tool-button" title="Upload file">
+                ＋
+                <input type="file" id="fileInput" hidden>
+              </label>
+              <button type="button" id="webSearchBtn" class="tool-button">◎ Web</button>
+              <button type="button" id="voiceBtn" class="tool-button">🎙 Voice</button>
+            </div>
+            <button type="submit" id="sendBtn" class="send-button">↑</button>
+          </div>
+        </form>
+        <p class="disclaimer">SuperGPT can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="modal-content">
+      <button id="closeSettings" class="modal-close">×</button>
+      <h2>Settings</h2>
+      <p>SuperGPT workspace settings</p>
+      <label>AI model</label>
+      <select id="modelSelect">
+        <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
+      </select>
+      <button id="clearChats" class="danger-button">Clear chat history</button>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
